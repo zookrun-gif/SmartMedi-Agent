@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: medimind-agent
+  profiles:
+    active: test
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+langchain4j:
+  dashscope:
+    chat-model:
+      model-name: qwen-plus
+      temperature: 0.3
+      max-tokens: 4096
+    streaming-chat-model:
+      model-name: qwen-plus
+      temperature: 0.3
+      max-tokens: 4096
+
+medimind:
+  booking:
+    hold-ttl-minutes: 5
+    lock-wait-seconds: 3
+    lock-lease-seconds: 10

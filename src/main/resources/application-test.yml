@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://zook.run:3306/medimind?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: z4upkpaeby
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: zook.run
+      port: 6379
+      password:
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+langchain4j:
+  dashscope:
+    chat-model:
+      api-key: sk-fd5e2b050c3b45ad848c0566a90db7b5
+    streaming-chat-model:
+      api-key: sk-fd5e2b050c3b45ad848c0566a90db7b5
+
+logging:
+  level:
+    root: INFO
+    com.medimind.agent: DEBUG
