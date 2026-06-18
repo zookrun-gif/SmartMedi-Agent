@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 
 public record ChatReq(
         @NotBlank String sessionId,
-        @NotBlank String userId,
+        @NotBlank String openId,
         @NotBlank String message,
         String patientName,
         String patientPhone

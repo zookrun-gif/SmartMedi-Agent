@@ -11,7 +11,7 @@ public class WebFluxCorsConfig implements WebFluxConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
                 .allowedOriginPatterns("*")
-                .allowedMethods("GET", "POST", "OPTIONS")
+                .allowedMethods("POST", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(false);
     }

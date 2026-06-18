@@ -2,6 +2,7 @@ package com.medimind.agent.ai.config;
 
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
+import dev.langchain4j.store.memory.chat.ChatMemoryStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -11,10 +12,11 @@ public class AiMemoryConfig {
     private static final int MAX_MEMORY_MESSAGES = 20;
 
     @Bean
-    ChatMemoryProvider chatMemoryProvider() {
+    ChatMemoryProvider chatMemoryProvider(ChatMemoryStore chatMemoryStore) {
         return memoryId -> MessageWindowChatMemory.builder()
                 .id(memoryId)
                 .maxMessages(MAX_MEMORY_MESSAGES)
+                .chatMemoryStore(chatMemoryStore)
                 .build();
     }
 }
