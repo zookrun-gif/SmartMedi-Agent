@@ -24,8 +24,13 @@ langchain4j:
       model-name: qwen-plus
       temperature: 0.3
       max-tokens: 4096
+    embedding-model:
+      model-name: text-embedding-v2
 
 medimind:
+  ai:
+    provider: python
+    base-url: http://127.0.0.1:9000
   booking:
     hold-ttl-minutes: 5
     lock-wait-seconds: 3

@@ -2,6 +2,8 @@ server:
   port: ${SERVER_PORT:8080}
 
 spring:
+  autoconfigure:
+    exclude: org.redisson.spring.starter.RedissonAutoConfigurationV2
   datasource:
     url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/${DB_NAME}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=true
     username: ${DB_USERNAME}
@@ -25,14 +27,30 @@ spring:
           max-idle: 8
           min-idle: 2
 
+medimind:
+  redis:
+    mode: single
+  vector:
+    milvus:
+      host: ${MILVUS_HOST}
+      port: ${MILVUS_PORT:19530}
+      collection-name: ${MILVUS_COLLECTION_NAME:doctor_vectors}
+      dimension: ${MILVUS_DIMENSION:1536}
+      auto-flush-on-insert: ${MILVUS_AUTO_FLUSH_ON_INSERT:true}
+
 langchain4j:
   dashscope:
     chat-model:
       api-key: ${DASHSCOPE_API_KEY}
     streaming-chat-model:
       api-key: ${DASHSCOPE_API_KEY}
+    embedding-model:
+      api-key: ${DASHSCOPE_API_KEY}
 
 logging:
+  file:
+    path: ${LOG_PATH:logs}
   level:
     root: WARN
     com.medimind.agent: INFO
+    dev.langchain4j: WARN
